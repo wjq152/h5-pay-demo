@@ -1,0 +1,63 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import TabLayout from '@/layouts/TabLayout.vue'
+import HomeView from '@/views/HomeView.vue'
+import CartView from '@/views/CartView.vue'
+import MeView from '@/views/MeView.vue'
+
+const router = createRouter({
+  history: createWebHistory(),
+  scrollBehavior(to, _from, saved) {
+    if (saved) return saved
+    if (to.hash) return { el: to.hash }
+    return { top: 0 }
+  },
+  routes: [
+    {
+      path: '/',
+      component: TabLayout,
+      children: [
+        { path: '', name: 'home', component: HomeView, meta: { title: '墨野' } },
+        { path: 'cart', name: 'cart', component: CartView, meta: { title: '购物车' } },
+        { path: 'me', name: 'me', component: MeView, meta: { title: '我的' } },
+      ],
+    },
+    {
+      path: '/product/:id',
+      name: 'product',
+      component: () => import('@/views/ProductView.vue'),
+      meta: { title: '商品详情' },
+    },
+    {
+      path: '/checkout',
+      name: 'checkout',
+      component: () => import('@/views/CheckoutView.vue'),
+      meta: { title: '确认订单' },
+    },
+    {
+      path: '/address',
+      name: 'address',
+      component: () => import('@/views/AddressView.vue'),
+      meta: { title: '收货地址' },
+    },
+    {
+      path: '/pay/:orderId',
+      name: 'pay',
+      component: () => import('@/views/PayView.vue'),
+      meta: { title: '收银台' },
+    },
+    {
+      path: '/order/:id',
+      name: 'order',
+      component: () => import('@/views/OrderView.vue'),
+      meta: { title: '订单详情' },
+    },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
+  ],
+})
+
+router.afterEach((to) => {
+  const title = typeof to.meta.title === 'string' ? to.meta.title : '墨野'
+  document.title = title === '墨野' ? '墨野' : `${title} · 墨野`
+})
+
+export default router

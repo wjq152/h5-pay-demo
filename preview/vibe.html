@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>墨野 · 视觉方向预览</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fafaf9;
+      --paper-2: #f5f5f4;
+      --ink: #0c0a09;
+      --muted: #57534e;
+      --line: #d6d3d1;
+      --bronze: #a16207;
+      --on-bronze: #ffffff;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Noto Sans SC", system-ui, sans-serif;
+      background: #1c1917;
+      color: var(--ink);
+      padding: 32px 16px 64px;
+    }
+    .intro {
+      max-width: 1180px;
+      margin: 0 auto 28px;
+      color: #e7e5e4;
+    }
+    .intro h1 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .intro p {
+      margin-top: 8px;
+      color: #a8a29e;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 42em;
+    }
+    .swatches {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #a8a29e;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .swatch i {
+      width: 18px;
+      height: 18px;
+      border: 1px solid #44403c;
+      display: block;
+    }
+    .phones {
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .col label {
+      color: #a8a29e;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+    .phone {
+      width: 375px;
+      height: 812px;
+      background: var(--paper);
+      border: 1px solid #44403c;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .status {
+      height: 44px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 20px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .nav {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .nav h2 {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .brand {
+      font-family: "Noto Serif SC", serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+    .scroll { flex: 1; overflow: auto; }
+    .tabs {
+      height: 56px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--paper);
+      flex-shrink: 0;
+      padding-bottom: 8px;
+    }
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .tab.on { color: var(--ink); font-weight: 600; }
+    .icon { width: 22px; height: 22px; }
+    .pills {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+    .pill {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .pill.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .card { background: var(--paper); }
+    .thumb {
+      aspect-ratio: 1;
+      background: var(--paper-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb svg { opacity: 0.55; }
+    .meta { padding: 10px 12px 14px; }
+    .name {
+      font-family: "Noto Serif SC", serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .price {
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .hero {
+      aspect-ratio: 1;
+      background: #eee7dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .block { padding: 16px; border-bottom: 1px solid var(--line); }
+    .serif { font-family: "Noto Serif SC", serif; }
+    .sku {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sku span {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+    }
+    .sku span.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .cta-bar {
+      display: flex;
+      border-top: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .ghost, .solid {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .ghost { flex: 1; background: var(--paper); }
+    .solid { flex: 1.2; background: var(--bronze); color: var(--on-bronze); }
+    .row {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mini {
+      width: 72px;
+      height: 72px;
+      background: #eee7dc;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grow { flex: 1; }
+    .qty { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .sum { padding: 16px; }
+    .sum p {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 2;
+    }
+    .sum .total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+    .check {
+      width: 16px;
+      height: 16px;
+      background: var(--ink);
+    }
+    .sticky {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px 8px 16px;
+      border-top: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .sticky .solid { width: 148px; flex: none; height: 48px; }
+    .timeline { padding: 8px 16px 24px; }
+    .step {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 12px;
+    }
+    .rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      margin-top: 4px;
+    }
+    .dot.now { background: var(--ink); }
+    .wire {
+      width: 1px;
+      flex: 1;
+      background: var(--line);
+      min-height: 28px;
+    }
+    .step h3 { font-size: 14px; font-weight: 600; }
+    .step p { font-size: 12px; color: var(--muted); margin: 4px 0 16px; line-height: 1.5; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      border: 1px solid var(--ink);
+      padding: 2px 6px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <h1>墨野</h1>
+    <p>纸面墨色精品零售：暖纸白底、墨色字、一条古铜金主按钮。没有阴影、没有大圆角、没有紫色和薄荷绿。下面三台机是同一套语言在首页、结算、物流上的样子。</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:#fafaf9"></i>纸面 #FAFAF9</div>
+      <div class="swatch"><i style="background:#0c0a09"></i>墨色 #0C0A09</div>
+      <div class="swatch"><i style="background:#d6d3d1"></i>石线 #D6D3D1</div>
+      <div class="swatch"><i style="background:#a16207"></i>古铜 #A16207</div>
+    </div>
+  </div>
+
+  <div class="phones">
+    <div class="col">
+      <label>01 首页</label>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>5G</span></div>
+        <div class="nav" style="border:0; justify-content:space-between">
+          <div class="brand">墨野</div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.4 8.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.6L5 4H2"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        </div>
+        <div class="pills">
+          <div class="pill on">全部</div>
+          <div class="pill">器皿</div>
+          <div class="pill">织物</div>
+          <div class="pill">香物</div>
+        </div>
+        <div class="scroll">
+          <div class="grid">
+            <div class="card">
+              <div class="thumb" style="background:#eee7dc">
+                <svg width="72" height="48" viewBox="0 0 72 48" fill="none"><ellipse cx="36" cy="18" rx="22" ry="8" stroke="#0c0a09" stroke-width="1.2"/><path d="M14 18v10c0 6 10 11 22 11s22-5 22-11V18" stroke="#0c0a09" stroke-width="1.2"/></svg>
+              </div>
+              <div class="meta"><div class="name">手工陶碗</div><div class="price">¥89</div></div>
+            </div>
+            <div class="card">
+              <div class="thumb" style="background:#e7e0d4">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect x="14" y="10" width="28" height="36" stroke="#0c0a09" stroke-width="1.2"/><path d="M14 18h28" stroke="#0c0a09"/></svg>
+              </div>
+              <div class="meta"><div class="name">亚麻布袋</div><div class="price">¥168</div></div>
+            </div>
+            <div class="card">
+              <div class="thumb" style="background:#e4ddd0">
+                <svg width="40" height="56" viewBox="0 0 40 56" fill="none"><rect x="14" y="8" width="12" height="40" stroke="#0c0a09" stroke-width="1.2"/><path d="M8 48h24" stroke="#0c0a09"/></svg>
+              </div>
+              <div class="meta"><div class="name">黄铜香炉</div><div class="price">¥240</div></div>
+            </div>
+            <div class="card">
+              <div class="thumb" style="background:#efe8dc">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none"><path d="M18 46V22h20v24M18 22c0-8 20-8 20 0" stroke="#0c0a09" stroke-width="1.2"/></svg>
+              </div>
+              <div class="meta"><div class="name">棉质衬衫</div><div class="price">¥218</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs">
+          <div class="tab on">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>
+            首页
+          </div>
+          <div class="tab">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.4 8.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.6L5 4H2"/></svg>
+            购物车
+          </div>
+          <div class="tab">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5"/></svg>
+            我的
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <label>02 确认订单</label>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>5G</span></div>
+        <div class="nav">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg>
+          <h2>确认订单</h2>
+          <span style="width:22px"></span>
+        </div>
+        <div class="scroll">
+          <div class="block">
+            <div style="font-size:13px;color:var(--muted)">收货地址</div>
+            <div style="margin-top:6px;font-weight:600">陈某某  138****1200</div>
+            <div style="margin-top:4px;font-size:13px;color:var(--muted);line-height:1.5">上海市静安区愚园路 128 号</div>
+          </div>
+          <div class="row">
+            <div class="mini">
+              <svg width="40" height="28" viewBox="0 0 72 48" fill="none"><ellipse cx="36" cy="18" rx="22" ry="8" stroke="#0c0a09" stroke-width="1.2"/><path d="M14 18v10c0 6 10 11 22 11s22-5 22-11V18" stroke="#0c0a09" stroke-width="1.2"/></svg>
+            </div>
+            <div class="grow">
+              <div class="name">手工陶碗</div>
+              <div class="qty">釉色 / 原色　×1</div>
+            </div>
+            <div class="price">¥89</div>
+          </div>
+          <div class="sum">
+            <p><span>商品</span><span>¥89.00</span></p>
+            <p><span>运费</span><span>免运费</span></p>
+            <p class="total"><span>实付</span><span>¥89.00</span></p>
+          </div>
+          <div class="pay-row" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+            <div>
+              <div style="font-size:13px;color:var(--muted)">支付方式</div>
+              <div style="margin-top:4px;font-weight:500">模拟微信支付</div>
+            </div>
+            <div class="check"></div>
+          </div>
+        </div>
+        <div class="sticky">
+          <div>
+            <div style="font-size:11px;color:var(--muted)">合计</div>
+            <div class="price" style="font-size:18px">¥89.00</div>
+          </div>
+          <div class="solid">提交订单</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <label>03 订单 · 物流</label>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>5G</span></div>
+        <div class="nav">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg>
+          <h2>订单详情</h2>
+          <span style="width:22px"></span>
+        </div>
+        <div class="scroll">
+          <div class="block">
+            <span class="tag">运输中</span>
+            <div class="serif" style="font-size:22px;font-weight:600">预计明日送达</div>
+            <div style="margin-top:6px;font-size:13px;color:var(--muted)">顺丰 · SF1029384756</div>
+          </div>
+          <div class="timeline">
+            <div class="step">
+              <div class="rail"><div class="dot now"></div><div class="wire"></div></div>
+              <div>
+                <h3>上海转运中心已发出</h3>
+                <p>今天 11:20<br />快件已发往静安网点</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="rail"><div class="dot"></div><div class="wire"></div></div>
+              <div>
+                <h3>已揽收</h3>
+                <p>昨天 18:04<br />杭州市余杭区揽收成功</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="rail"><div class="dot"></div></div>
+              <div>
+                <h3>已支付</h3>
+                <p>昨天 16:12<br />订单已生成</p>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="mini">
+              <svg width="40" height="28" viewBox="0 0 72 48" fill="none"><ellipse cx="36" cy="18" rx="22" ry="8" stroke="#0c0a09" stroke-width="1.2"/><path d="M14 18v10c0 6 10 11 22 11s22-5 22-11V18" stroke="#0c0a09" stroke-width="1.2"/></svg>
+            </div>
+            <div class="grow">
+              <div class="name">手工陶碗</div>
+              <div class="qty">×1</div>
+            </div>
+            <div class="price">¥89</div>
+          </div>
+        </div>
+        <div class="cta-bar">
+          <div class="ghost">联系客服</div>
+          <div class="solid">确认收货</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
