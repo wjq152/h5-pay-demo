@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { STORE_NAME } from '@/config/store'
 import TabLayout from '@/layouts/TabLayout.vue'
 import HomeView from '@/views/HomeView.vue'
 import CartView from '@/views/CartView.vue'
@@ -16,7 +17,7 @@ const router = createRouter({
       path: '/',
       component: TabLayout,
       children: [
-        { path: '', name: 'home', component: HomeView, meta: { title: '墨野' } },
+        { path: '', name: 'home', component: HomeView, meta: { title: STORE_NAME } },
         { path: 'cart', name: 'cart', component: CartView, meta: { title: '购物车' } },
         { path: 'me', name: 'me', component: MeView, meta: { title: '我的' } },
       ],
@@ -56,8 +57,8 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  const title = typeof to.meta.title === 'string' ? to.meta.title : '墨野'
-  document.title = title === '墨野' ? '墨野' : `${title} · 墨野`
+  const title = typeof to.meta.title === 'string' ? to.meta.title : STORE_NAME
+  document.title = title === STORE_NAME ? STORE_NAME : `${title} · ${STORE_NAME}`
 })
 
 export default router

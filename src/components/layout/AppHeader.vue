@@ -37,16 +37,15 @@ function goBack() {
 
 <style scoped>
 .header {
-  height: var(--header-h);
+  height: calc(var(--header-h) + env(safe-area-inset-top));
   display: flex;
   align-items: center;
-  padding: 0 8px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  padding: env(safe-area-inset-top) 8px 0;
+  background: var(--sign);
+  color: #fff;
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  padding-top: env(safe-area-inset-top);
 }
 
 .back,
@@ -65,5 +64,6 @@ function goBack() {
   text-align: center;
   font-size: 16px;
   font-weight: 600;
+  letter-spacing: 0.08em;
 }
 </style>

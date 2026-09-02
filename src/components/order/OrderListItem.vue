@@ -63,8 +63,15 @@ const payable = computed(() =>
 
 .tag {
   font-size: 11px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--gold);
+  color: var(--gold);
   padding: 2px 6px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--cta);
 }
 
 .mid {
@@ -87,10 +94,5 @@ const payable = computed(() =>
   margin-top: 4px;
   font-size: 12px;
   color: var(--muted);
-}
-
-.price {
-  font-weight: 600;
-  font-size: 14px;
 }
 </style>

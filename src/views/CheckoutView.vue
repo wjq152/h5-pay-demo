@@ -110,7 +110,8 @@ function submit() {
 }
 
 .price {
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cta);
 }
 
 .foot {
@@ -120,6 +121,7 @@ function submit() {
   padding: 8px 12px 8px 16px;
   border-top: 1px solid var(--line);
   padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  background: var(--card);
 }
 
 .hint {
@@ -129,6 +131,7 @@ function submit() {
 
 .total {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cta);
 }
 </style>

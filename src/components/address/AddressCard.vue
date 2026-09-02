@@ -38,6 +38,7 @@ const street = computed(() => formatStreet(props.address))
   gap: 8px;
   padding: 16px;
   text-align: left;
+  background: var(--card);
   border-bottom: 1px solid var(--line);
 }
 

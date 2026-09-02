@@ -63,11 +63,11 @@ const emit = defineEmits<{
   content: '';
   width: 18px;
   height: 18px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--cta);
 }
 
 .check.on::after {
-  background: var(--ink);
+  background: var(--cta);
 }
 
 .info {
@@ -95,6 +95,7 @@ const emit = defineEmits<{
 }
 
 .price {
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cta);
 }
 </style>

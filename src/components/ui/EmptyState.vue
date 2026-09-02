@@ -34,8 +34,9 @@ const emit = defineEmits<{
   margin-top: 16px;
   min-height: var(--touch);
   padding: 0 16px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--cta);
   font-size: 13px;
   font-weight: 600;
+  color: var(--cta);
 }
 </style>

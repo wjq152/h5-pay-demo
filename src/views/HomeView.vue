@@ -2,6 +2,7 @@
 import { computed, shallowRef } from 'vue'
 import CategoryPills from '@/components/product/CategoryPills.vue'
 import ProductGrid from '@/components/product/ProductGrid.vue'
+import { STORE_NAME } from '@/config/store'
 import { PRODUCTS } from '@/data/catalog'
 import type { CategoryId } from '@/types'
 
@@ -17,7 +18,7 @@ const products = computed(() =>
 <template>
   <div class="page">
     <header class="head">
-      <h1 class="brand">墨野</h1>
+      <h1 class="brand">{{ STORE_NAME }}</h1>
     </header>
     <CategoryPills v-model="category" />
     <ProductGrid :products="products" />
@@ -34,13 +35,15 @@ const products = computed(() =>
   padding: env(safe-area-inset-top) 16px 0;
   display: flex;
   align-items: center;
+  background: var(--sign);
+  color: #fff;
 }
 
 .brand {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 </style>

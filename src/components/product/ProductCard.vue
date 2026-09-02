@@ -23,7 +23,7 @@ defineProps<{
 .card {
   display: block;
   padding: 16px;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--line);
 }
 
@@ -45,6 +45,7 @@ defineProps<{
 .price {
   margin-top: 4px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cta);
 }
 </style>

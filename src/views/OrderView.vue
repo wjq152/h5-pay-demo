@@ -41,7 +41,7 @@ function goPay() {
         <h1 v-if="order.status === 'shipping'" class="headline">预计明日送达</h1>
         <h1 v-else-if="order.status === 'unpaid'" class="headline">等待支付</h1>
         <h1 v-else class="headline">已完成</h1>
-        <p v-if="order.trackingNo" class="muted">顺丰 · {{ order.trackingNo }}</p>
+        <p v-if="order.trackingNo" class="gold">顺丰 · {{ order.trackingNo }}</p>
       </section>
       <LogisticsTimeline v-if="order.logistics.length" :events="order.logistics" />
       <section class="block">
@@ -105,7 +105,8 @@ function goPay() {
 .tag {
   display: inline-block;
   font-size: 11px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--gold);
+  color: var(--gold);
   padding: 2px 6px;
   margin-bottom: 8px;
 }
@@ -115,6 +116,12 @@ function goPay() {
   font-family: var(--font-serif);
   font-size: 22px;
   font-weight: 600;
+}
+
+.gold {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--gold);
 }
 
 .muted {
@@ -138,7 +145,8 @@ function goPay() {
 }
 
 .price {
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cta);
 }
 
 .foot {

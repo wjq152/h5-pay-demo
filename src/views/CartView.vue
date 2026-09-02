@@ -92,19 +92,21 @@ function checkoutSelected() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
+  background: var(--sign);
+  color: #fff;
 }
 
 .title {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .all {
   font-size: 13px;
   min-height: 44px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .list {
@@ -118,6 +120,7 @@ function checkoutSelected() {
   justify-content: space-between;
   padding: 8px 12px 8px 16px;
   border-top: 1px solid var(--line);
+  background: var(--card);
 }
 
 .hint {
@@ -127,6 +130,7 @@ function checkoutSelected() {
 
 .total {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cta);
 }
 </style>

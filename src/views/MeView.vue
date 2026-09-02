@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import AddressCard from '@/components/address/AddressCard.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import OrderListItem from '@/components/order/OrderListItem.vue'
+import { STORE_NAME } from '@/config/store'
 import { storeToRefs } from 'pinia'
 import { useAddressStore } from '@/stores/address'
 import { useOrderStore } from '@/stores/orders'
@@ -25,10 +26,10 @@ function editAddress() {
   <div class="page">
     <header class="head">
       <div>
-        <div class="brand">墨野</div>
+        <div class="brand">{{ STORE_NAME }}</div>
         <div class="user">{{ displayName }}</div>
       </div>
-      <div class="muted">演示账号</div>
+      <div class="note">演示账号</div>
     </header>
     <AddressCard :address="address" @click="editAddress" />
     <h2 class="section">我的订单</h2>
@@ -49,7 +50,8 @@ function editAddress() {
 
 .head {
   padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
-  border-bottom: 1px solid var(--line);
+  background: var(--sign);
+  color: #fff;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -58,8 +60,8 @@ function editAddress() {
 .brand {
   font-family: var(--font-serif);
   font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 
 .user {
@@ -67,9 +69,9 @@ function editAddress() {
   font-weight: 600;
 }
 
-.muted {
+.note {
   font-size: 12px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .section {

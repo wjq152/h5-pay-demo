@@ -14,7 +14,7 @@ body,
 }
 
 html {
-  background: #1c1917;
+  background: var(--stage);
 }
 
 body {
@@ -23,7 +23,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
-  background: #1c1917;
+  background: var(--stage);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }

@@ -43,8 +43,8 @@ const emit = defineEmits<{
 }
 
 .sku.on {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--cta);
+  background: var(--cta);
   color: #fff;
 }
 </style>

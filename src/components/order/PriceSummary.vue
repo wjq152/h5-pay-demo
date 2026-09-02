@@ -43,9 +43,13 @@ defineProps<{
 .total {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--line);
+  border-top: 1px dashed var(--line);
   color: var(--ink);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.total span:last-child {
+  color: var(--cta);
 }
 </style>

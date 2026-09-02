@@ -31,23 +31,27 @@ const emit = defineEmits<{
 <style scoped>
 .pills {
   display: flex;
-  gap: 8px;
-  padding: 12px 16px;
+  gap: 18px;
+  padding: 10px 16px 0;
   overflow-x: auto;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
 }
 
 .pill {
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  font-size: 12px;
+  height: auto;
+  padding: 8px 0 10px;
+  border: 0;
+  font-size: 14px;
   white-space: nowrap;
   min-width: 44px;
+  color: var(--muted);
+  background: transparent;
 }
 
 .pill.on {
-  background: var(--ink);
-  color: #fff;
-  border-color: var(--ink);
+  color: var(--cta);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--cta);
 }
 </style>

@@ -14,7 +14,7 @@
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  background: #1c1917;
+  background: var(--stage);
 }
 
 .frame {

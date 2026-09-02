@@ -28,12 +28,15 @@ const emit = defineEmits<{
 
 .ghost {
   flex: 1;
+  background: var(--card);
 }
 
 .solid {
   flex: 1.2;
-  background: var(--bronze);
-  color: var(--on-bronze);
+  background: var(--cta);
+  color: var(--on-cta);
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .ghost:active,

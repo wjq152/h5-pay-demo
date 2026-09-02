@@ -40,7 +40,7 @@ const items = computed(() => [
   height: calc(var(--tab-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--card);
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
 }
@@ -57,8 +57,8 @@ const items = computed(() => [
 }
 
 .item.on {
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--cta);
+  font-weight: 700;
 }
 
 .icon-wrap {
@@ -77,7 +77,7 @@ const items = computed(() => [
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  background: var(--ink);
+  background: var(--cta);
   color: #fff;
   font-size: 10px;
   line-height: 16px;

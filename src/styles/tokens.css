@@ -1,12 +1,16 @@
 :root {
-  --paper: #fafaf9;
-  --paper-2: #f5f5f4;
-  --ink: #0c0a09;
-  --muted: #57534e;
-  --line: #d6d3d1;
-  --bronze: #a16207;
-  --on-bronze: #ffffff;
-  --danger: #dc2626;
+  --sign: #9b1c1c;
+  --cta: #b42318;
+  --on-cta: #ffffff;
+  --gold: #b45309;
+  --paper: #fbf6ee;
+  --paper-2: #f3eadb;
+  --card: #ffffff;
+  --ink: #1c1917;
+  --muted: #6b6258;
+  --line: #e8dfd2;
+  --danger: #b42318;
+  --stage: #3f1d1d;
   --header-h: 48px;
   --tab-h: 56px;
   --touch: 48px;

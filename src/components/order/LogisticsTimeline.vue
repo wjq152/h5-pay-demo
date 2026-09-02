@@ -43,13 +43,13 @@ defineProps<{
 .dot {
   width: 10px;
   height: 10px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--cta);
   background: var(--paper);
   margin-top: 4px;
 }
 
 .dot.now {
-  background: var(--ink);
+  background: var(--cta);
 }
 
 .wire {

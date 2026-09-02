@@ -17,10 +17,11 @@ defineProps<{
   height: 48px;
   min-width: 132px;
   padding: 0 18px;
-  background: var(--bronze);
-  color: var(--on-bronze);
+  background: var(--cta);
+  color: var(--on-cta);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .btn:active:not(:disabled) {

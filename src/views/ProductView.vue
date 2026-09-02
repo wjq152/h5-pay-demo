@@ -92,7 +92,8 @@ function buyNow() {
 .price {
   margin: 8px 0 0;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cta);
 }
 
 .label {
