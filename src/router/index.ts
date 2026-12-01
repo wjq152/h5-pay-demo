@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import { STORE_NAME } from '@/config/store'
 import TabLayout from '@/layouts/TabLayout.vue'
 import HomeView from '@/views/HomeView.vue'
@@ -6,7 +6,7 @@ import CartView from '@/views/CartView.vue'
 import MeView from '@/views/MeView.vue'
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   scrollBehavior(to, _from, saved) {
     if (saved) return saved
     if (to.hash) return { el: to.hash }
